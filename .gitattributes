@@ -1,0 +1,31 @@
+# Normalize line endings to LF on commit
+* text=auto eol=lf
+
+# Terraform
+*.tf text eol=lf
+*.tfvars text eol=lf
+*.tpl text eol=lf
+
+# Ansible
+*.yml text eol=lf
+*.yaml text eol=lf
+*.ini text eol=lf
+
+# Shell scripts
+*.sh text eol=lf
+
+# HTML / web
+*.html text eol=lf
+*.css text eol=lf
+*.js text eol=lf
+
+# Docs
+*.md text eol=lf
+
+# Binary — do not modify
+*.png binary
+*.jpg binary
+*.gif binary
+*.ico binary
+*.zip binary
+*.tar.gz binary

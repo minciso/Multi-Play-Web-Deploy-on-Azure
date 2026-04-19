@@ -1,0 +1,41 @@
+- name: "Play 1: Install nginx on web servers"
+  hosts: web
+  become: yes
+  remote_user: azureuser
+
+  tasks:
+    - name: Ensure nginx is installed
+      apt:
+        name: nginx
+        state: present
+        update_cache: yes
+
+- name: "Play 2: Deploy static website content"
+  hosts: web
+  become: yes
+  remote_user: azureuser
+
+  tasks:
+    - name: Copy custom index.html
+      copy:
+        src: files/index.html
+        dest: /var/www/html/index.html
+        owner: www-data
+        group: www-data
+        mode: '0644'
+
+    - name: Restart nginx to apply changes
+      service:
+        name: nginx
+        state: restarted
+
+- name: "Play 3: Verify Deployment"
+  hosts: localhost
+  gather_facts: false
+
+  tasks:
+    - name: Check HTTP response from each web server
+      uri:
+        url: "http://{{ item }}"
+        status_code: 200
+      loop: "{{ groups['web'] }}"
